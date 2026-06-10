@@ -18,4 +18,4 @@ Read in this order — each layer builds on the previous one:
 
 Version 1.0 drafts (June 2026), pending validation. Open items are tracked in BLUEPRINT.md §9 and the closing sections of each spec. The next artifact to be produced is `CONTEXT-PACK.md` — the validated output of the context discovery prompt.
 
-> ⚠️ This repository describes internal ways of working at VCF Cigars and must remain **private**.
+> Note: these documents intentionally contain no confidential data — no credentials, no personal data beyond the author's role, no financial figures. The forthcoming `CONTEXT-PACK.md` (rosters, priorities, thresholds) is **not** published here.
