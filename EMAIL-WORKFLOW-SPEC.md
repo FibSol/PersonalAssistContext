@@ -1,8 +1,8 @@
 # Email Triage & Working-Mode Specification
 
-**Companion to:** BLUEPRINT.md v1.0 and INTERACTION-SPEC.md v1.0 · **Date:** 10 June 2026 · **Version:** 1.0 (Draft for validation)
+**Companion to:** BLUEPRINT.md v1.0 and INTERACTION-SPEC.md v1.0 · **Date:** 10 June 2026 · **Version:** 1.1 (Draft for validation)
 
-This document specifies *how Nicolas works with email* and therefore how the assistant must triage, route, and close mail. It supersedes the generic triage wording of BLUEPRINT EM-1.
+This document specifies *how Nicolas works with email* and therefore how the assistant must triage, route, and close mail. It supersedes the generic triage wording of BLUEPRINT EM-1. As of v1.1, **Teams private messages follow the same pipeline** (§7).
 
 ---
 
@@ -70,7 +70,19 @@ All invisible actions appear in the audit trail (morning brief "actions taken" l
 
 Prepared replies live **in Outlook Drafts**, attached to their thread — native workflow: open, tweak, send. Drafts for external recipients are never sent autonomously (Draft tier); internal routine replies may be sent directly (Act tier) per BLUEPRINT §5.1.
 
-## 7. Meeting Capture (resolves BLUEPRINT §9 Q1)
+## 7. Teams Private Messages — same rules as mail
+
+Private/direct messages Nicolas receives on Teams enter the **same pipeline as email**:
+
+- **Context, always.** Every incoming DM is ingested: commitments are captured into the register, and content feeds classification context — nothing said in a Teams chat is lost.
+- **Same triage.** The Eisenhower rubric (§2, CLASSIFICATION-RUBRIC) applies unchanged: U+I surfaces to Nicolas; urgent-only gets planned; important-only gets delegated; the rest is information.
+- **Answer if internal.** Routine internal DMs are answered autonomously under the same Act-tier rules as internal mail (BLUEPRINT §5.1). Anything external, judgment-laden, or personal is drafted/escalated to Nicolas, exactly as for email.
+- **Clearly identified as assistant.** Unlike email (sent in Nicolas's name), Teams replies come from a **visible assistant identity** — e.g. "Nicolas's assistant: he's in the board meeting until 15:00; the licence renewal is done, confirmation follows by mail." Colleagues always know whether they got Nicolas or the assistant.
+- **Read-state discipline.** The unread→read protocol (§1) applies analogously: a DM the assistant fully handled is marked read; one needing Nicolas stays unread/flagged and appears in the next email slot alongside mail.
+
+> **Implementation note:** a distinct assistant identity in Teams requires a bot/app registration in the tenant (any framework can satisfy this). Replying *as* Nicolas from his own account is explicitly not wanted for chat.
+
+## 8. Meeting Capture (resolves BLUEPRINT §9 Q1)
 
 All three sources feed minutes and action-item extraction:
 
@@ -80,7 +92,10 @@ All three sources feed minutes and action-item extraction:
 
 Extracted action items follow the same routing as email: mine → inbox/plan; team's → OneNote page + register.
 
-## 8. Acceptance Examples
+## 9. Acceptance Examples
+
+**Teams DM, internal, routine:** *(colleague asks Nicolas for the WMS go-live date)*
+> **Nicolas's assistant:** Go-live is confirmed for 7 September. Cut-over plan is on the project SharePoint. I've noted your team needs the test accounts a week earlier — added to the register.
 
 **Slot presentation (Teams, 13:30 slot):**
 > Inbox: 3 unread (all U+I, drafts ready on 2). Planned: supplier callback due this slot. Delegated since morning: 2 → Karl, 1 → An (OneNote updated). 1 draft to external distributor awaiting your approval.
@@ -93,7 +108,7 @@ Extracted action items follow the same routing as email: mine → inbox/plan; te
 
 ---
 
-## 9. Updated Open Questions
+## 10. Updated Open Questions
 
 | From BLUEPRINT §9 | Status |
 |---|---|

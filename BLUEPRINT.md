@@ -70,6 +70,7 @@ Requirements use MoSCoW priority (M = must, S = should, C = could) and are imple
 | EM-4 | Summarize long threads on demand and in the daily brief | M |
 | EM-5 | Detect commitments/requests in threads and hand them to the commitment register (see 4.3) | M |
 | EM-6 | Flag emails that have waited on Nicolas (or on others) beyond a threshold | S |
+| EM-7 | Handle Teams private messages through the same pipeline as email — ingest into context and register, same triage rules, answer routine internal DMs via a clearly identified assistant identity (EMAIL-WORKFLOW-SPEC §7) | M |
 
 ### 4.2 Calendar & Meetings (Phase 1)
 
